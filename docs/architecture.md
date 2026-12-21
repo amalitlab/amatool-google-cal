@@ -124,7 +124,7 @@ Google specifics:
 
 Komodo build → GHCR → `komodo_default`, Doppler-injected secrets (image bakes
 the Doppler CLI; Komodo sets only `DOPPLER_TOKEN`), internal-only at
-`http://hadrontool-google-cal:8080` — **no public ingress**. It dials
+`http://amatool-google-cal:8080` — **no public ingress**. It dials
 bare-metal Postgres, so the Linux deployment needs
 `--add-host=host.docker.internal:host-gateway` (see
 `hadronmemory.com::dev::ops:alpha:*`). amalit-server's Doppler config gains
