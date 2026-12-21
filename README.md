@@ -72,7 +72,7 @@ Contract notes:
   `seriesId`.
 
 ```bash
-curl -sS -X POST http://hadrontool-google-cal:8080/ops/list-events \
+curl -sS -X POST http://amatool-google-cal:8080/ops/list-events \
   -H 'content-type: application/json' \
   -H "authorization: Bearer $GOOGLE_CAL_TOOL_TOKEN" \
   -d '{"connectionId":"…","start":"2026-07-14T00:00:00Z","end":"2026-07-21T00:00:00Z"}'
