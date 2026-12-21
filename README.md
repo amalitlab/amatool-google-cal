@@ -1,15 +1,15 @@
-# hadrontool-google-cal
+# amatool-google-cal
 
-Google Calendar tool for the Hadron platform — a standalone capability tool
+Google Calendar tool for the Amalit platform — a standalone capability tool
 that **owns the Google Calendar provider relationship**: OAuth refresh tokens
 and calendar operations, behind a **provider-neutral** operations surface
-over HTTP. `hadron-server` stays the front door (identity, authorization, the
+over HTTP. `amalit-server` stays the front door (identity, authorization, the
 calendar contract) and calls this service with already-authorized requests.
 
 One tool per provider: this tool is Google Calendar only — the calendar
-sibling of [hadrontool-gmail](https://github.com/hadron-memory/hadrontool-gmail)
+sibling of [amatool-gmail](https://github.com/amalitlab/amatool-gmail)
 (same rails, same typed error catalog, same OAuth handoff). Provider-neutrality
-lives at the core boundary — hadron-server's calendar surface dispatches by
+lives at the core boundary — amalit-server's calendar surface dispatches by
 `connection.provider`, so an ms-exchange calendar sibling can implement the
 same operation names later without core changes.
 
@@ -83,7 +83,7 @@ curl -sS -X POST http://hadrontool-google-cal:8080/ops/list-events \
 - **Bearer token** gate on every internal route; required in production.
 - **Refresh tokens** are AES-256-GCM-encrypted at rest under this tool's own
   `TOKEN_ENCRYPTION_KEY` (never core's key) and never leave the service.
-- **No authorization logic here**: hadron-server authorizes every request
+- **No authorization logic here**: amalit-server authorizes every request
   *before* calling this tool — the tool never re-implements grants.
 
 ## Development
@@ -91,11 +91,11 @@ curl -sS -X POST http://hadrontool-google-cal:8080/ops/list-events \
 ```bash
 npm install
 cp .env.example .env           # fill in what you need; see comments
-createdb hadrontool_google_cal && npm run db:push
+createdb amatool_google_cal && npm run db:push
 npm run dev                    # tsx watch on src/index.ts
 
 npm test                       # vitest — requires the test DB once:
-createdb hadrontool_google_cal_test && npm run db:test-setup
+createdb amatool_google_cal_test && npm run db:test-setup
 ```
 
 Tests run the real HTTP surface + real Postgres over a fake Google Calendar
@@ -118,5 +118,5 @@ project's).
    tokens, 100 users — see the warning above).
 3. OAuth client (Web application): authorized redirect URI
    `https://<core BASE_URL>/auth/google-cal/callback` (+ the localhost
-   variant). The client id goes to hadron-server (`GOOGLE_CAL_CLIENT_ID`),
+   variant). The client id goes to amalit-server (`GOOGLE_CAL_CLIENT_ID`),
    the secret ONLY to this tool's Doppler config.

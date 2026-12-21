@@ -2,10 +2,10 @@
  * Provider-neutral operations — the calendar operations contract.
  *
  * Operation names follow the spec 002 style the email tools use, and two of
- * them (`list-events`, `get-schedule`) are the names hadron-server's
+ * them (`list-events`, `get-schedule`) are the names amalit-server's
  * ConnectionGrant scope table pre-mapped (src/lib/emailOperationScopes.ts) —
  * a future ms-exchange calendar sibling must implement the same names
- * byte-for-byte. hadron-server calls POST /ops/<name>; nothing
+ * byte-for-byte. amalit-server calls POST /ops/<name>; nothing
  * Google-specific leaks out of this layer (sendUpdates is a neutral boolean,
  * response statuses use the neutral accepted/declined/tentative vocabulary).
  *

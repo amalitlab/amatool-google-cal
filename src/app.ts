@@ -46,7 +46,7 @@ export function createApp(db: Db, provider: GoogleCalProvider): Express {
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-google-cal',
+      name: 'amatool-google-cal',
       version: VERSION,
       provider: 'google-cal',
       operations: Object.keys(OPERATIONS),

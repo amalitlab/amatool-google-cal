@@ -12,7 +12,7 @@ import { googleCalProvider } from './providers/googlecal/client.js';
 const app = createApp(db, googleCalProvider);
 
 app.listen(config.port, () => {
-  logInfo(`hadrontool-google-cal listening on :${config.port}`);
+  logInfo(`amatool-google-cal listening on :${config.port}`);
   if (!config.googleClientId || !config.googleClientSecret) {
     logInfo('GOOGLE_CLIENT_ID/SECRET not set — provider calls will return provider_not_configured');
   }
