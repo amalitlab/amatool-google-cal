@@ -1,14 +1,14 @@
 /**
  * Google OAuth 2.0 Authorization Code flow (delegated Calendar scopes).
  *
- * Hadron owns ONE Google OAuth client for calendar connections; this tool
- * holds its client secret — hadron-server only builds the user-facing
+ * Amalit owns ONE Google OAuth client for calendar connections; this tool
+ * holds its client secret — amalit-server only builds the user-facing
  * authorize URL (client id is public, mirrored there as
  * GOOGLE_CAL_CLIENT_ID). The authorize URL MUST carry
  * `access_type=offline&prompt=consent` or Google returns no refresh token;
  * the connections route surfaces that as a typed error.
  *
- * Same flow as hadrontool-gmail's auth module; only the scopes differ
+ * Same flow as amatool-gmail's auth module; only the scopes differ
  * (calendar scopes are SENSITIVE, not restricted — see docs/architecture.md
  * for what that means for the GCP project choice).
  */
@@ -27,7 +27,7 @@ function credentials(): { clientId: string; clientSecret: string } {
   return { clientId: config.googleClientId, clientSecret: config.googleClientSecret };
 }
 
-/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (hadron-server's callback). */
+/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (amalit-server's callback). */
 export async function exchangeGoogleCode(code: string, redirectUri: string): Promise<TokenResponse> {
   const { clientId, clientSecret } = credentials();
   const body = new URLSearchParams({

@@ -27,7 +27,7 @@ import type {
 const BASE = 'https://www.googleapis.com/calendar/v3';
 const REQUEST_TIMEOUT_MS = 30000;
 /** Inline 429 retry budget: beyond this the typed provider_rate_limited
- *  propagates — the caller (hadron-server) times out around 30s, so sleeping
+ *  propagates — the caller (amalit-server) times out around 30s, so sleeping
  *  longer here would answer nobody and can double mutations. */
 const MAX_INLINE_RETRY_AFTER_S = 10;
 

@@ -1,11 +1,11 @@
-# Agent dev guide — hadrontool-google-cal
+# Agent dev guide — amatool-google-cal
 
-**hadrontool-google-cal** is an independently-deployed **Google Calendar tool** for the
-Hadron platform: it owns the Google Calendar provider relationship — OAuth refresh
+**amatool-google-cal** is an independently-deployed **Google Calendar tool** for the
+Amalit platform: it owns the Google Calendar provider relationship — OAuth refresh
 tokens and calendar operations — behind a **provider-neutral, agent-agnostic** HTTP
-surface. Core (hadron-server) keeps the contract, identity, and authorization; this
+surface. Core (amalit-server) keeps the contract, identity, and authorization; this
 tool does the provider transformation. **One tool per provider**: this is the calendar
-sibling of `hadrontool-gmail`; provider-neutrality lives at the core boundary
+sibling of `amatool-gmail`; provider-neutrality lives at the core boundary
 (dispatch by `connection.provider`), not inside a multi-provider tool.
 
 **Status: implemented (v1), pre-deploy.** Design: [docs/architecture.md](docs/architecture.md).
@@ -20,13 +20,13 @@ npm run dev          # tsx watch (port 8080)
 npm test             # vitest — real HTTP + Postgres over a FAKE Calendar provider
 npm run typecheck
 npm run db:push      # sync the tool's own DB (dev)
-npm run db:test-setup # one-time: schema into hadrontool_google_cal_test
+npm run db:test-setup # one-time: schema into amatool_google_cal_test
 ```
 
-Local DBs: `hadrontool_google_cal` (dev, via `.env`), `hadrontool_google_cal_test`
+Local DBs: `amatool_google_cal` (dev, via `.env`), `amatool_google_cal_test`
 (pinned by vitest.config.ts — tests never touch dev data).
 
-**Prisma 7** (engine-less; differs from hadron-server's Prisma 6): the CLI
+**Prisma 7** (engine-less; differs from amalit-server's Prisma 6): the CLI
 connection URL lives in `prisma.config.ts` (NOT in the schema datasource
 block); the runtime client connects through `@prisma/adapter-pg` (src/db.ts);
 the generated client is TypeScript under `src/generated/prisma/` (gitignored —
@@ -38,7 +38,7 @@ auto-generates.
 - `src/ops/` — the provider-neutral operation registry (typed errors, one zod schema
   per op parsed by `defineOp`); `POST /ops/<operation>`, reservation-based idempotency
   for mutating ops; the neutral-event normalization (`normalizeEvent`) lives here.
-  `list-events` / `get-schedule` are the names hadron-server's ConnectionGrant scope
+  `list-events` / `get-schedule` are the names amalit-server's ConnectionGrant scope
   table pre-mapped — a future ms-exchange calendar sibling implements the same names.
 - `src/providers/googlecal/` — the ONLY Google-specific layer (`GoogleCalProvider`
   interface in `types.ts`; REST impl in `client.ts`; OAuth in `auth.ts`). Tests inject
@@ -55,7 +55,7 @@ auto-generates.
 ## Things to know before editing
 
 - **The identity JSON returned by `POST /connections` uses `mailboxEmail`** — that is
-  the shared core contract (hadron-server's `emailClient.ts` shape-validates it for
+  the shared core contract (amalit-server's `emailClient.ts` shape-validates it for
   every provider tool). Internally the column is `accountEmail`.
 - **Event boundaries are either/or by schema**: `{dateTime[, timeZone]}` XOR `{date}`;
   a zone-less dateTime without timeZone is rejected. Don't relax this — Google would
@@ -67,4 +67,4 @@ auto-generates.
   `accepted/declined/tentative/none`.
 - Keep parity with the sibling tools when touching shared-shape modules
   (`config`/`crypto`/`connectionCall`/`middleware`/idempotency in `ops/index.ts`) —
-  they are deliberate copies across hadrontool-* repos; fix a bug in all of them.
+  they are deliberate copies across amatool-* repos; fix a bug in all of them.

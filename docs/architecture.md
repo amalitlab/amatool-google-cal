@@ -1,20 +1,20 @@
-# hadrontool-google-cal — architecture
+# amatool-google-cal — architecture
 
 Status: **implemented (v1)**, pre-deploy. This tool applies the
-capability-tool pattern (hadrontool-pdf → hadrontool-ms-exchange →
-hadrontool-gmail lineage) to Google Calendar. The decisions it inherits were
+capability-tool pattern (amatool-pdf → amatool-ms-exchange →
+amatool-gmail lineage) to Google Calendar. The decisions it inherits were
 recorded on
-[hadron-server#396](https://github.com/hadron-memory/hadron-server/issues/396)
+[amalit-server#396](https://github.com/hadron-memory/hadron-server/issues/396)
 (one tool per provider, tool-owned tokens, owner-only authorization in core).
 
 ## Where this sits
 
-`hadrontool-gmail` is the closest template: same Google OAuth handoff, same
+`amatool-gmail` is the closest template: same Google OAuth handoff, same
 error taxonomy, same module shapes, same Komodo/Doppler/GHCR deployment.
 Read its `docs/architecture.md` for the pattern rationale; this document
 focuses on what Calendar changes.
 
-hadron-server needs a thin slice: a `PROVIDER_TOOLS['google-cal']` entry in
+amalit-server needs a thin slice: a `PROVIDER_TOOLS['google-cal']` entry in
 `emailClient.ts` (the generic provider-tool registry), an `/auth/google-cal`
 connect-flow trio on the shared `mailboxConnect` machinery, calendar
 operation names in the ConnectionGrant scope map, and a GraphQL calendar
@@ -34,7 +34,7 @@ Unlike the email tools, v1 is **request/reply only** — no event plane:
   syncToken incremental-sync loop does the real work. That is the entire
   Gmail watch/history machinery again, for no v1 consumer.
 - Skipping it makes the tool **internal-only**: it deploys on the simple
-  hadrontool-pdf rails (no Traefik route, no public DNS, no domain
+  amatool-pdf rails (no Traefik route, no public DNS, no domain
   verification) instead of the Gmail rails.
 
 ### v2 event-plane sketch (when a consumer exists)
@@ -65,7 +65,7 @@ mutation, payload-hash matching, release on failure, replay of completed
 keys, stale-reservation reclaim.
 
 **Operation names**: `list-events` and `get-schedule` are the names
-hadron-server's `emailOperationScopes.ts` pre-mapped to the
+amalit-server's `emailOperationScopes.ts` pre-mapped to the
 `calendar.read` / `calendar.freebusy` grant scopes — a future ms-exchange
 calendar sibling must implement the same names byte-for-byte
 (`getSchedule` is the Graph equivalent of `freebusy.query`).
@@ -89,7 +89,7 @@ layer; nothing Google-flavored (labels like `needsAction`, `sendUpdates`,
 
 ## OAuth handoff (who holds what)
 
-Same split as the email tools: hadron-server builds the authorize URL
+Same split as the email tools: amalit-server builds the authorize URL
 (`GOOGLE_CAL_CLIENT_ID` is public there) and owns the callback
 (`/auth/google-cal/callback`); this tool holds the **client secret**,
 exchanges `{code, redirectUri}` at `POST /connections`, derives the account
@@ -110,7 +110,7 @@ Google specifics:
   project keeps calendar out of the Gmail project's restricted-scope
   verification (and vice versa: adding sensitive scopes to the verified
   Gmail client re-opens its review). Either way the client must NOT be the
-  login project's client (hadron-server#583).
+  login project's client (amalit-server#583).
 - Core's connect routes are `/auth/google-cal` + `/start` + `/callback` —
   `/auth/google` is login, `/auth/gmail` is mail.
 
@@ -127,7 +127,7 @@ the Doppler CLI; Komodo sets only `DOPPLER_TOKEN`), internal-only at
 `http://hadrontool-google-cal:8080` — **no public ingress**. It dials
 bare-metal Postgres, so the Linux deployment needs
 `--add-host=host.docker.internal:host-gateway` (see
-`hadronmemory.com::dev::ops:alpha:*`). hadron-server's Doppler config gains
+`hadronmemory.com::dev::ops:alpha:*`). amalit-server's Doppler config gains
 `GOOGLE_CAL_TOOL_URL` + `GOOGLE_CAL_TOOL_TOKEN` + `GOOGLE_CAL_CLIENT_ID`;
 this tool's config holds `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (the
 calendar OAuth client), `DATABASE_URL` (own database),
