@@ -7,7 +7,7 @@ over HTTP. `amalit-server` stays the front door (identity, authorization, the
 calendar contract) and calls this service with already-authorized requests.
 
 One tool per provider: this tool is Google Calendar only — the calendar
-sibling of [amatool-gmail](https://github.com/hadron-memory/hadrontool-gmail)
+sibling of [amatool-gmail](https://github.com/amalitlab/amatool-gmail)
 (same rails, same typed error catalog, same OAuth handoff). Provider-neutrality
 lives at the core boundary — amalit-server's calendar surface dispatches by
 `connection.provider`, so an ms-exchange calendar sibling can implement the
