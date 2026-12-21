@@ -4,7 +4,7 @@ Status: **implemented (v1)**, pre-deploy. This tool applies the
 capability-tool pattern (amatool-pdf → amatool-ms-exchange →
 amatool-gmail lineage) to Google Calendar. The decisions it inherits were
 recorded on
-[amalit-server#396](https://github.com/hadron-memory/hadron-server/issues/396)
+[amalit-server#396](https://github.com/amalitlab/hadron-server/issues/396)
 (one tool per provider, tool-owned tokens, owner-only authorization in core).
 
 ## Where this sits
